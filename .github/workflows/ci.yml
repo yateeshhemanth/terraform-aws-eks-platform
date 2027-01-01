@@ -25,12 +25,23 @@ jobs:
           terraform_wrapper: false
       - run: terraform fmt -check -recursive -diff
 
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: terraform-docs/gh-actions@v1
+        with:
+          working-dir: "."
+          find-dir: modules
+          config-file: .terraform-docs.yml
+          fail-on-diff: true
+
   validate:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        dir: [modules/vpc, modules/eks, modules/addons, examples/complete]
+        dir: [modules/vpc, modules/eks, modules/addons, modules/karpenter, modules/github-oidc, examples/complete, environments/dev, environments/prod]
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
@@ -72,7 +83,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dir: [modules/vpc, modules/eks]
+        dir: [modules/vpc, modules/eks, modules/addons, modules/karpenter, modules/github-oidc]
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
