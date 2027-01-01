@@ -12,3 +12,6 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+
+# Environment tfvars hold no secrets and are committed on purpose.
+!environments/*/terraform.tfvars
