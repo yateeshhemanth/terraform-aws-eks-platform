@@ -1,0 +1,49 @@
+# Example only. This file ends in .example, so GitHub Actions ignores it.
+# To use it, copy it to plan.yml after creating the role with
+# modules/github-oidc and setting the AWS_PLAN_ROLE_ARN repository variable
+# to the role_arn output.
+#
+# It plans with short lived credentials from GitHub's OIDC token. There are
+# no AWS access keys stored in the repository.
+#
+# name: plan
+#
+# on:
+#   pull_request:
+#   push:
+#     branches: [main]
+#
+# permissions:
+#   contents: read
+#   id-token: write   # needed to request the OIDC token
+#   pull-requests: write
+#
+# jobs:
+#   plan:
+#     runs-on: ubuntu-latest
+#     strategy:
+#       fail-fast: false
+#       matrix:
+#         env: [dev, prod]
+#     defaults:
+#       run:
+#         working-directory: environments/${{ matrix.env }}
+#     steps:
+#       - uses: actions/checkout@v4
+#
+#       - uses: aws-actions/configure-aws-credentials@v4
+#         with:
+#           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+#           aws-region: ap-south-1
+#
+#       - uses: hashicorp/setup-terraform@v3
+#         with:
+#           terraform_version: 1.17.3
+#           terraform_wrapper: false
+#
+#       - run: terraform init -backend-config=backend.hcl -input=false
+#       - run: terraform plan -input=false -lock-timeout=5m -no-color -out=tfplan
+#       - run: terraform show -no-color tfplan > plan.txt
+#
+#       # The Helm provider reads the cluster during plan, so the role also
+#       # needs an EKS access entry with read access on each cluster.
