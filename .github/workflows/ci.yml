@@ -29,12 +29,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: terraform-docs/gh-actions@v1
+      # Same terraform-docs version as pre-commit uses locally.
+      - uses: terraform-docs/gh-actions@v1.4.1
         with:
           working-dir: "."
           find-dir: modules
           config-file: .terraform-docs.yml
-          fail-on-diff: true
+          fail-on-diff: "true"
 
   validate:
     runs-on: ubuntu-latest

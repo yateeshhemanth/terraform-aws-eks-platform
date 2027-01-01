@@ -11,13 +11,6 @@ Karpenter controller with its IAM role (IRSA or EKS Pod Identity), a node role w
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 6.0 |
 | <a name="requirement_helm"></a> [helm](#requirement\_helm) | ~> 3.0 |
 
-## Providers
-
-| Name | Version |
-| ---- | ------- |
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
-| <a name="provider_helm"></a> [helm](#provider\_helm) | 3.3.0 |
-
 ## Inputs
 
 | Name | Description | Type | Default | Required |

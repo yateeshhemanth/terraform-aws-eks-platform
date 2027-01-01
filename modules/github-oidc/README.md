@@ -11,13 +11,6 @@ IAM OIDC provider for GitHub Actions and a role that only the listed repository 
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 6.0 |
 | <a name="requirement_tls"></a> [tls](#requirement\_tls) | ~> 4.0 |
 
-## Providers
-
-| Name | Version |
-| ---- | ------- |
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
-| <a name="provider_tls"></a> [tls](#provider\_tls) | 4.4.2 |
-
 ## Inputs
 
 | Name | Description | Type | Default | Required |
