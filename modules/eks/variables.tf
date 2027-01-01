@@ -77,6 +77,12 @@ variable "addon_versions" {
   default = {}
 }
 
+variable "karpenter_discovery" {
+  description = "Tag the cluster security group with karpenter.sh/discovery=<cluster_name>, so an EC2NodeClass can select it by tag."
+  type        = bool
+  default     = false
+}
+
 variable "tags" {
   description = "Extra tags for every resource."
   type        = map(string)

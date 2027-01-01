@@ -119,3 +119,12 @@ locals {
   # Condition keys use the issuer host and path without the https:// prefix.
   oidc_issuer = replace(aws_eks_cluster.this.identity[0].oidc[0].issuer, "https://", "")
 }
+
+# Karpenter finds the security group for its nodes by this tag.
+resource "aws_ec2_tag" "karpenter_discovery" {
+  count = var.karpenter_discovery ? 1 : 0
+
+  resource_id = aws_eks_cluster.this.vpc_config[0].cluster_security_group_id
+  key         = "karpenter.sh/discovery"
+  value       = var.cluster_name
+}

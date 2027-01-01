@@ -67,7 +67,9 @@ resource "aws_subnet" "private" {
   cidr_block        = local.private_cidrs[count.index]
   availability_zone = local.azs[count.index]
 
-  tags = merge(local.tags, {
+  tags = merge(local.tags, var.karpenter_discovery ? {
+    "karpenter.sh/discovery" = var.cluster_name
+    } : {}, {
     Name                                        = "${var.name}-private-${local.azs[count.index]}"
     "kubernetes.io/role/internal-elb"           = "1"
     "kubernetes.io/cluster/${var.cluster_name}" = "shared"

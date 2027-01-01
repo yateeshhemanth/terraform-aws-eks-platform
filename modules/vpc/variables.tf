@@ -49,6 +49,12 @@ variable "flow_logs_retention_days" {
   default     = 30
 }
 
+variable "karpenter_discovery" {
+  description = "Tag private subnets with karpenter.sh/discovery=<cluster_name>, so an EC2NodeClass can select them by tag."
+  type        = bool
+  default     = false
+}
+
 variable "tags" {
   description = "Extra tags for every resource."
   type        = map(string)
