@@ -29,13 +29,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Same terraform-docs version as pre-commit uses locally.
-      - uses: terraform-docs/gh-actions@v1.4.1
-        with:
-          working-dir: "."
-          find-dir: modules
-          config-file: .terraform-docs.yml
-          fail-on-diff: "true"
+      # Fail if a module README is out of date with its variables and outputs.
+      - name: Check terraform-docs output
+        run: |
+          curl -sSfL -o /tmp/terraform-docs.tar.gz https://github.com/terraform-docs/terraform-docs/releases/download/v0.25.1/terraform-docs-v0.25.1-linux-amd64.tar.gz
+          tar -xzf /tmp/terraform-docs.tar.gz -C /tmp terraform-docs
+          for m in modules/*/; do
+            /tmp/terraform-docs -c .terraform-docs.yml "$m"
+          done
+          git diff --exit-code -- modules
 
   validate:
     runs-on: ubuntu-latest
